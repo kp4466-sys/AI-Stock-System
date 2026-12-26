@@ -1,0 +1,15 @@
+{
+  "rsi_min": 50,
+  "rsi_max": 68,
+  "vol_ratio_min": 1.2,
+  "vol_ratio_max": 4.0,
+  "max_ext20": 12.0,
+  "max_sl_pct": 9.0,
+  "stop_atr_mult": 1.5,
+  "target_r": 1.5,
+  "horizon_days": 30,
+  "min_hist_n": 8,
+  "regime_filter": true,
+  "save_when_weak": false,
+  "top_n": 5
+}
