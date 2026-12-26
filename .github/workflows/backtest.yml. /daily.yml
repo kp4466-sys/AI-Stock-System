@@ -1,0 +1,23 @@
+name: NSE Backtest
+on:
+  workflow_dispatch: {}
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - run: python backtest.py
+        env:
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backtest
+          path: |
+            backtest_results.csv
+            config_recommended.json
